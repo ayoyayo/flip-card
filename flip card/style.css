@@ -1,0 +1,126 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #1a1d23;
+    font-family: sans-serif;
+}
+
+.card {
+    width: 320px;
+    height: 480px;
+    perspective: 1000px;
+    position: relative;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.card-front {
+    align-items: flex-start;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    justify-content: center;
+    align-items: center;
+}
+
+
+.card-front img {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.back-img {
+    width: 80%; 
+    margin-bottom: 10px;
+}
+
+.card-front .category {
+    color: #4da6ff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-front h3, .card-back h3 {
+    margin: 10px 0 5px 0;
+    color: #333;
+}
+
+.card-front .price {
+    color: #4da6ff;
+    font-weight: bold;
+}
+
+.sizes {
+    display: flex;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.size-btn {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f9fa;
+    font-size: 14px;
+}
+
+.size-btn.active {
+    background: #0099ff;
+    color: white;
+}
+
+.add-btn {
+    width: 100%;
+    background: #0099ff;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.explore-btn {
+    position: absolute;
+    bottom: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 10px 0;
+    border-radius: 20px;
+    width: 250px;
+    cursor: pointer;
+}
